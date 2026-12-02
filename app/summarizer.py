@@ -22,7 +22,6 @@ MAX_RETRIES = 3
 CHUNK_SIZE = 12_000
 CHUNK_OVERLAP = 500
 
-# Доступные модели для переключения через /model: key -> (model_id, label)
 AVAILABLE_MODELS: dict[str, tuple[str, str]] = {
     "auto": ("openrouter/free", "⚡ Авто (бесплатная)"),
     "llama": ("meta-llama/llama-3.3-70b-instruct:free", "🦙 Llama 3.3 70B"),

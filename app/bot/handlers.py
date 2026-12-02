@@ -41,15 +41,15 @@ HELP_TEXT = (
 MAX_CACHE_ITEMS = 200
 MAX_RESULT_CACHE_ITEMS = 600
 MAX_TG_LEN = 4000
-# ~500 символов занимают примерно 10–14 строк (~2/3 экрана Telegram)
+
 MIN_SUMMARIZE_CHARS = 500
-# Если полная расшифровка длиннее порога — отправляем её файлом .txt
+
 TXT_FILE_THRESHOLD = 3500
 
 _transcripts: OrderedDict[str, str] = OrderedDict()
-# Кэш готовых ответов: (key, mode, model_id) -> (result_text, elapsed_sec)
+
 _results_cache: OrderedDict[tuple[str, str, str], tuple[str, float]] = OrderedDict()
-# Выбранная пользователем модель: user_id -> model_id
+
 _user_models: dict[int, str] = {}
 
 MODE_LABELS = {
