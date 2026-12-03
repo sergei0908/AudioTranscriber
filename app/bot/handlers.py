@@ -41,11 +41,15 @@ HELP_TEXT = (
 MAX_CACHE_ITEMS = 200
 MAX_RESULT_CACHE_ITEMS = 600
 MAX_TG_LEN = 4000
+
 MIN_SUMMARIZE_CHARS = 500
+
 TXT_FILE_THRESHOLD = 3500
 
 _transcripts: OrderedDict[str, str] = OrderedDict()
+
 _results_cache: OrderedDict[tuple[str, str, str], tuple[str, float]] = OrderedDict()
+
 _user_models: dict[int, str] = {}
 
 MODE_LABELS = {
