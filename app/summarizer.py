@@ -22,7 +22,6 @@ MAX_RETRIES = 3
 CHUNK_SIZE = 12_000
 CHUNK_OVERLAP = 500
 
-# Доступные модели для переключения через /model: key -> (model_id, label)
 AVAILABLE_MODELS: dict[str, tuple[str, str]] = {
     "auto": ("openrouter/free", "⚡ Авто (бесплатная)"),
     "llama": ("meta-llama/llama-3.3-70b-instruct:free", "🦙 Llama 3.3 70B"),
@@ -75,7 +74,6 @@ CHUNK_PROMPT = (
 
 
 def get_model_label(model_id: str) -> str:
-    """Возвращает короткое человекочитаемое название модели для интерфейса."""
     for candidate_id, label in AVAILABLE_MODELS.values():
         if candidate_id == model_id:
             return label
@@ -213,7 +211,6 @@ def summarize(text: str, mode: str = "short", model: str | None = None) -> str:
             APIStatusError,
             RuntimeError,
         ) as exc:
-            # Если выбранная вручную модель недоступна — автоматически откатываемся на openrouter/free
             if active_model != DEFAULT_MODEL:
                 log.warning(
                     "Модель %s не ответила (%s), переключаюсь на %s",

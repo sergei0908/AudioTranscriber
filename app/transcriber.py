@@ -7,7 +7,6 @@ MODEL_SIZE = "small"
 
 
 def _add_cuda_dlls() -> None:
-    """Windows: добавляет DLL из pip-пакетов nvidia-* в путь поиска библиотек."""
     if sys.platform != "win32":
         return
     try:
