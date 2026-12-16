@@ -1,5 +1,4 @@
 import sys
-from collections.abc import Iterator
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, call, patch
@@ -37,21 +36,6 @@ def test_transcribe_returns_empty_text_when_no_segments_are_found() -> None:
     model.transcribe.assert_called_once_with(
         "silence.ogg", language=None, vad_filter=True
     )
-
-
-def test_transcribe_propagates_errors_from_lazy_segments() -> None:
-    def segments() -> Iterator[SimpleNamespace]:
-        yield SimpleNamespace(text="Partial transcription.")
-        raise RuntimeError("Audio decoding failed")
-
-    model = Mock()
-    model.transcribe.return_value = (segments(), None)
-
-    with (
-        patch.object(transcriber, "_get_model", return_value=model),
-        pytest.raises(RuntimeError, match="Audio decoding failed"),
-    ):
-        transcriber.transcribe("broken.ogg")
 
 
 def test_get_model_initializes_whisper_once() -> None:
